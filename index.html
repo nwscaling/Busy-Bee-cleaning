@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Busy Bee Cleaning Service | Professional Cleaning</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS (via CDN - Compatible with GitHub/Netlify) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FDF7F0',
+                        brown: '#4A3122',
+                        blue: '#A3C1DA',
+                        blueHover: '#8EADC8'
+                    },
+                    fontFamily: {
+                        serif: ['"DM Serif Display"', 'serif'],
+                        sans: ['"Outfit"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- GSAP & ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <style>
+        body {
+            background-color: #FDF7F0;
+            color: #4A3122;
+        }
+        
+        /* Custom border radius for organic feel */
+        .organic-shape {
+            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+            animation: morph 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes morph {
+            0% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+            50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+            100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+        }
+
+        .flower-spin {
+            animation: spin 20s linear infinite;
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Prevent horizontal scroll issues on mobile */
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300 px-4 md:px-6 py-4" id="navbar">
+        <div class="max-w-7xl mx-auto flex justify-between items-center bg-cream/90 backdrop-blur-md border-2 border-brown rounded-full px-6 py-3 shadow-sm">
+            <div class="flex items-center gap-2">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4A3122" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14.5 2c-2.5 0-4.5 2-4.5 4.5 0 1.2.5 2.3 1.3 3L14.5 13l3.2-3.5c.8-.7 1.3-1.8 1.3-3C19 4 17 2 14.5 2z"/>
+                    <path d="M9.5 2C12 2 14 4 14 6.5c0 1.2-.5 2.3-1.3 3L9.5 13 6.3 9.5C5.5 8.8 5 7.7 5 6.5 5 4 7 2 9.5 2z"/>
+                    <path d="M12 13v8"/>
+                    <path d="M8 17h8"/>
+                    <path d="M9 21h6"/>
+                </svg>
+                <span class="font-serif text-xl md:text-2xl font-bold tracking-wide">Busy Bee</span>
+            </div>
+            
+            <div class="hidden md:flex items-center gap-8 font-semibold">
+                <a href="#home" class="hover:text-blue transition-colors">Home</a>
+                <a href="#services" class="hover:text-blue transition-colors">Services</a>
+                <a href="#about" class="hover:text-blue transition-colors">About</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <a href="tel:5875817243" class="hidden lg:flex items-center gap-2 font-bold text-brown hover:text-blue transition-colors">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                    587-581-7243
+                </a>
+                <a href="#contact" class="bg-blue hover:bg-blueHover text-brown font-bold py-2 px-6 border-2 border-brown rounded-full transition-all shadow-[4px_4px_0px_#4A3122] hover:translate-y-[2px] hover:translate-x-[2px]">
+                    Get a Quote
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center pt-24 pb-12 px-6 overflow-hidden">
+        <div class="absolute top-20 left-10 w-64 h-64 bg-blue/20 rounded-full blur-3xl -z-10"></div>
+        <div class="absolute bottom-10 right-10 w-96 h-96 bg-[#e8d5b5]/30 rounded-full blur-3xl -z-10"></div>
+
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center w-full">
+            <div class="hero-content space-y-8 relative z-10">
+                <div class="inline-block border-2 border-brown rounded-full px-4 py-1 text-sm font-bold bg-white/50">
+                    ✨ Sparkle & Shine Guarantee
+                </div>
+                <h1 class="font-serif text-5xl md:text-7xl leading-tight text-brown">
+                    We buzz around <br/>
+                    <span class="text-blue relative inline-block">
+                        so you don't
+                        <svg class="absolute -bottom-2 left-0 w-full h-3 text-blue opacity-50" viewBox="0 0 100 10" preserveAspectRatio="none">
+                            <path d="M0 5 Q 50 15 100 5" stroke="currentColor" stroke-width="3" fill="transparent"/>
+                        </svg>
+                    </span> 
+                    have to.
+                </h1>
+                <p class="text-lg md:text-xl max-w-lg font-light leading-relaxed">
+                    Let us help you simplify your life! We handle the dust, buildup, and hard-to-reach spaces whether it's your home, vehicle, or workspace.
+                </p>
+                <div class="flex flex-wrap gap-4 pt-4">
+                    <a href="tel:5875817243" class="bg-blue hover:bg-blueHover text-brown font-bold py-3 px-8 border-2 border-brown rounded-full transition-all shadow-[4px_4px_0px_#4A3122] hover:shadow-[2px_2px_0px_#4A3122] hover:translate-y-[2px] hover:translate-x-[2px] text-lg flex items-center gap-2">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                        Call Now
+                    </a>
+                    <a href="#contact" class="bg-cream hover:bg-white text-brown font-bold py-3 px-8 border-2 border-brown rounded-full transition-all text-lg border-2 border-brown">
+                        Get a Quote
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-graphic relative flex justify-center items-center h-[400px] md:h-[500px]">
+                <div class="organic-shape bg-blue w-72 h-80 md:w-96 md:h-[28rem] absolute border-4 border-brown shadow-[8px_8px_0px_#4A3122]"></div>
+                
+                <div class="floating-bee absolute z-20 top-1/4 right-10 bg-cream border-2 border-brown p-3 rounded-full shadow-md">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#4A3122" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path>
+                        <path d="M2 12h20"></path>
+                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                    </svg>
+                </div>
+
+                <div class="absolute bottom-1/4 left-5 z-20 flower-spin">
+                    <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#4A3122" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M12 16.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 1 1 4.5 4.5 4.5 4.5 0 1 1-4.5 4.5z"></path>
+                    </svg>
+                </div>
+
+                <div class="relative z-10 flex flex-col items-center">
+                   <svg width="180" height="220" viewBox="0 0 24 24" fill="none" stroke="#4A3122" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="bg-cream/80 backdrop-blur-sm rounded-3xl p-6 border-2 border-brown shadow-lg">
+                        <path d="M15 3h-6v4h6V3z" fill="#A3C1DA"/>
+                        <path d="M9 7v2H7v2h10V9h-2V7" fill="#A3C1DA"/>
+                        <path d="M6 11c-1 0-2 1-2 2v8c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-8c0-1-1-2-2-2H6z" fill="#A3C1DA"/>
+                        <path d="M12 14v4M10 16h4"/>
+                   </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 px-6 bg-[#f7eedc] border-y-2 border-brown">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 section-header">
+                <h2 class="font-serif text-4xl md:text-5xl mb-4 text-brown">Our Cleaning Services</h2>
+                <p class="text-lg max-w-2xl mx-auto opacity-80">Whether it's a routine tidy-up or a deep spring clean, our busy bees have you covered.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="service-card bg-cream border-2 border-brown rounded-3xl p-8 hover:-translate-y-2 transition-transform duration-300 shadow-[6px_6px_0px_#4A3122]">
+                    <div class="w-14 h-14 bg-blue border-2 border-brown rounded-full flex items-center justify-center mb-6">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4A3122" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                    </div>
+                    <h3 class="font-serif text-2xl mb-3">Residential Cleaning</h3>
+                    <p class="opacity-80 mb-6">Reliable, detailed care so you can spend your time on what matters most.</p>
+                    <ul class="space-y-2 mb-6 text-sm font-semibold">
+                        <li class="flex items-center gap-2">✓ One Time Cleans</li>
+                        <li class="flex items-center gap-2">✓ Weekly / Biweekly / Monthly</li>
+                        <li class="flex items-center gap-2">✓ Move In / Move Out Cleans</li>
+                    </ul>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-card bg-cream border-2 border-brown rounded-3xl p-8 hover:-translate-y-2 transition-transform duration-300 shadow-[6px_6px_0px_#4A3122]">
+                    <div class="w-14 h-14 bg-blue border-2 border-brown rounded-full flex items-center justify-center mb-6">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4A3122" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="14" x2="23" y2="14"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="14" x2="4" y2="14"></line></svg>
+                    </div>
+                    <h3 class="font-serif text-2xl mb-3">Commercial & Builders</h3>
+                    <p class="opacity-80 mb-6">Keep your workspace productive and pristine with our reliable detailing.</p>
+                    <ul class="space-y-2 mb-6 text-sm font-semibold">
+                        <li class="flex items-center gap-2">✓ Office Cleaning</li>
+                        <li class="flex items-center gap-2">✓ After Builders Cleans</li>
+                        <li class="flex items-center gap-2">✓ Workspace Detailing</li>
+                    </ul>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-card bg-cream border-2 border-brown rounded-3xl p-8 hover:-translate-y-2 transition-transform duration-300 shadow-[6px_6px_0px_#4A3122]">
+                    <div class="w-14 h-14 bg-blue border-2 border-brown rounded-full flex items-center justify-center mb-6">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4A3122" stroke-width="2"><rect x="2" y="7" width="20" height="15" rx="2" ry="2"></rect><polyline points="17 2 12 7 7 2"></polyline></svg>
+                    </div>
+                    <h3 class="font-serif text-2xl mb-3">Vehicle & Machinery</h3>
+                    <p class="opacity-80 mb-6">We handle the dust and buildup in the hard-to-reach spaces of your equipment.</p>
+                    <ul class="space-y-2 mb-6 text-sm font-semibold">
+                        <li class="flex items-center gap-2">✓ Vehicle Interior Detailing</li>
+                        <li class="flex items-center gap-2">✓ Farm Machinery Interior</li>
+                        <li class="flex items-center gap-2">✓ Deep Dust Extraction</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 px-6 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+            <div class="order-2 md:order-1 relative">
+                <div class="w-full aspect-square max-w-md mx-auto bg-blue border-4 border-brown rounded-[40px] shadow-[-10px_10px_0px_#4A3122] overflow-hidden relative">
+                    <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(#4A3122 2px, transparent 2px); background-size: 20px 20px;"></div>
+                    <div class="absolute inset-0 flex items-center justify-center text-brown">
+                        <svg width="150" height="150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2c-5.5 0-10 4.5-10 10s4.5 10 10 10 10-4.5 10-10-4.5-10-10-10z"></path>
+                            <path d="M12 8v4l3 3"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+            <div class="order-1 md:order-2 space-y-6 about-text">
+                <h2 class="font-serif text-4xl md:text-5xl text-brown">Why Choose the Hive?</h2>
+                <p class="text-lg leading-relaxed opacity-90">
+                    Let us help you simplify your life! We handle the dust, buildup, and hard-to-reach spaces so you don't have to. Whether it's your home, vehicle, or workspace, Busy Bee Cleaning brings reliable, detailed care so you can spend your time on what matters most.
+                </p>
+                <div class="space-y-4 pt-4">
+                    <div class="flex items-start gap-4">
+                        <div class="bg-blue/30 p-2 border border-brown rounded-lg mt-1">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4A3122" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        </div>
+                        <div>
+                            <h4 class="font-serif text-xl font-bold">Trusted Professionals</h4>
+                            <p class="opacity-80">Fully vetted, insured, and highly trained cleaning staff.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="bg-blue/30 p-2 border border-brown rounded-lg mt-1">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4A3122" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                        </div>
+                        <div>
+                            <h4 class="font-serif text-xl font-bold">Flexible Scheduling</h4>
+                            <p class="opacity-80">Weekly, bi-weekly, or one-time cleans that fit your busy life.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / CTA Section -->
+    <section id="contact" class="py-24 px-6 bg-blue border-t-2 border-brown">
+        <div class="max-w-4xl mx-auto bg-cream border-4 border-brown rounded-[40px] p-8 md:p-12 shadow-[12px_12px_0px_#4A3122] text-center cta-box">
+            <h2 class="font-serif text-4xl md:text-5xl mb-6">Ready for a Sparkling Space?</h2>
+            <p class="text-xl mb-12 max-w-2xl mx-auto">Click below to tell us about your project or call us directly. Let our busy bees take the sting out of cleaning!</p>
+            
+            <div class="flex flex-col items-center gap-8">
+                <!-- Google Form Link -->
+                <a href="https://docs.google.com/forms/d/YOUR_GOOGLE_FORM_ID/viewform" target="_blank" rel="noopener noreferrer" class="w-full max-w-md bg-white text-brown hover:bg-cream font-bold text-2xl py-6 px-8 border-4 border-brown rounded-3xl transition-all shadow-[8px_8px_0px_#4A3122] hover:translate-y-[4px] hover:translate-x-[4px] hover:shadow-[4px_4px_0px_#4A3122] flex items-center justify-center gap-4 group">
+                    <span>Get a Quote Now</span>
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="group-hover:translate-x-1 transition-transform"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </a>
+
+                <div class="relative w-full flex items-center py-5">
+                    <div class="flex-grow border-t-2 border-brown/10"></div>
+                    <span class="flex-shrink-0 mx-6 text-brown/40 font-bold uppercase tracking-widest text-sm">Or Give Us a Buzz</span>
+                    <div class="flex-grow border-t-2 border-brown/10"></div>
+                </div>
+
+                <a href="tel:5875817243" class="flex items-center gap-4 text-3xl md:text-4xl font-serif text-brown hover:text-white transition-colors">
+                    <div class="bg-brown text-cream p-3 rounded-full">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                    </div>
+                    587-581-7243
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brown text-cream py-12 px-6 border-t-4 border-brown">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-8 items-center md:items-start text-center md:text-left">
+            <div>
+                <div class="flex items-center justify-center md:justify-start gap-2 mb-4">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FDF7F0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14.5 2c-2.5 0-4.5 2-4.5 4.5 0 1.2.5 2.3 1.3 3L14.5 13l3.2-3.5c.8-.7 1.3-1.8 1.3-3C19 4 17 2 14.5 2z"/>
+                        <path d="M9.5 2C12 2 14 4 14 6.5c0 1.2-.5 2.3-1.3 3L9.5 13 6.3 9.5C5.5 8.8 5 7.7 5 6.5 5 4 7 2 9.5 2z"/>
+                    </svg>
+                    <span class="font-serif text-2xl font-bold">Busy Bee</span>
+                </div>
+                <p class="opacity-80 text-sm max-w-xs mx-auto md:mx-0">Providing top-tier, reliable, and detailed cleaning services.</p>
+            </div>
+
+            <div class="flex flex-col gap-2">
+                <h4 class="font-bold text-lg mb-2">Quick Links</h4>
+                <a href="#home" class="opacity-80 hover:opacity-100 hover:text-blue transition-colors">Home</a>
+                <a href="#services" class="opacity-80 hover:opacity-100 hover:text-blue transition-colors">Services</a>
+                <a href="#about" class="opacity-80 hover:opacity-100 hover:text-blue transition-colors">About Us</a>
+            </div>
+
+            <div class="flex flex-col gap-2">
+                <h4 class="font-bold text-lg mb-2">Contact</h4>
+                <a href="mailto:busybeecleaning.ca@gmail.com" class="opacity-80 hover:opacity-100 hover:text-blue transition-colors">busybeecleaning.ca@gmail.com</a>
+                <a href="tel:5875817243" class="opacity-80 hover:opacity-100 hover:text-blue transition-colors">587-581-7243</a>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto border-t border-cream/20 mt-12 pt-6 text-center text-sm opacity-60">
+            &copy; 2024 Busy Bee Cleaning Service. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- GSAP Animations Logic -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Floating bee animation
+            gsap.to(".floating-bee", {
+                y: -20,
+                x: 10,
+                rotation: 5,
+                duration: 2,
+                repeat: -1,
+                yoyo: true,
+                ease: "sine.inOut"
+            });
+
+            // Hero entrance
+            const heroTl = gsap.timeline();
+            heroTl.from(".hero-content > *", {
+                y: 30,
+                opacity: 0,
+                duration: 0.8,
+                stagger: 0.2,
+                ease: "power3.out",
+                delay: 0.2
+            })
+            .from(".hero-graphic", {
+                scale: 0.8,
+                opacity: 0,
+                duration: 1,
+                ease: "power3.out"
+            }, "-=0.6");
+
+            // Scroll animations
+            gsap.from(".service-card", {
+                scrollTrigger: {
+                    trigger: "#services",
+                    start: "top 80%",
+                },
+                y: 50,
+                opacity: 0,
+                duration: 0.6,
+                stagger: 0.2,
+                ease: "back.out(1.2)"
+            });
+
+            gsap.from(".cta-box", {
+                scrollTrigger: {
+                    trigger: "#contact",
+                    start: "top 75%",
+                },
+                scale: 0.95,
+                y: 40,
+                opacity: 0,
+                duration: 0.8,
+                ease: "power3.out"
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('py-2');
+                nav.classList.remove('py-4');
+            } else {
+                nav.classList.add('py-4');
+                nav.classList.remove('py-2');
+            }
+        });
+    </script>
+</body>
+</html>
